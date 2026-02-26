@@ -1,0 +1,20 @@
+services:
+  oauth-integration-ui:
+    image: ghcr.io/bondbenbond/oauth-integration-ui:${UI_TAG}
+    container_name: oauth-integration-ui
+    expose:
+      - "80"
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    networks:
+      caddy-net:
+        aliases:
+          - oauth-integration-ui
+
+networks:
+  caddy-net:
+    external: true
